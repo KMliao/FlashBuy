@@ -1,0 +1,59 @@
+name: flashbuy
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8090:8090"]
+    environment:
+      HTTP_ADDR: ":8090"
+      MYSQL_DSN: "flash:flashlocal@tcp(mysql:3306)/flashbuy?parseTime=true&charset=utf8mb4"
+      REDIS_ADDR: redis:6379
+      AMQP_URL: amqp://flash:flashlocal@rabbit:5672/
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      FLASHBUY_DEMO_FAST: "${FLASHBUY_DEMO_FAST:-0}"
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/catalog"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: localonly
+      MYSQL_DATABASE: flashbuy
+      MYSQL_USER: flash
+      MYSQL_PASSWORD: flashlocal
+    ports: ["127.0.0.1:13316:3306"]
+    volumes: ["db:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysql", "-uflash", "-pflashlocal", "flashbuy", "-e", "SELECT 1"]
+      interval: 3s
+      retries: 40
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    ports: ["127.0.0.1:16389:6379"]
+    volumes: ["cache:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+  rabbit:
+    image: rabbitmq:4.1-management-alpine
+    hostname: flashrabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: flash
+      RABBITMQ_DEFAULT_PASS: flashlocal
+    ports: ["127.0.0.1:15682:5672", "127.0.0.1:15683:15672"]
+    volumes: ["mq:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 5s
+      retries: 30
+volumes:
+  db:
+  cache:
+  mq:

@@ -1,0 +1,39 @@
+name: flashbuy-lab
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: localonly
+      MYSQL_DATABASE: flashbuy
+      MYSQL_USER: flash
+      MYSQL_PASSWORD: flashlocal
+    ports: ["127.0.0.1:23316:3306"]
+    volumes: ["db:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysql", "-uflash", "-pflashlocal", "flashbuy", "-e", "SELECT 1"]
+      interval: 3s
+      retries: 40
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    ports: ["127.0.0.1:26389:6379"]
+    volumes: ["cache:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+  rabbit:
+    image: rabbitmq:4.1-management-alpine
+    hostname: flashrabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: flash
+      RABBITMQ_DEFAULT_PASS: flashlocal
+    ports: ["127.0.0.1:25682:5672", "127.0.0.1:25683:15672"]
+    volumes: ["mq:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 5s
+      retries: 30
+volumes:
+  db:
+  cache:
+  mq:

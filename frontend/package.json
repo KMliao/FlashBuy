@@ -1,0 +1,1 @@
+{"name":"flashbuy-web","private":true,"type":"module","scripts":{"build":"vite build","dev":"vite"},"dependencies":{"vue":"^3.5.13","lucide-vue-next":"^0.468.0"},"devDependencies":{"vite":"^6.4.1","@vitejs/plugin-vue":"^5.2.4"}}

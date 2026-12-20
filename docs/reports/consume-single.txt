@@ -1,0 +1,9 @@
+=== RUN   TestSustained
+    steady_test.go:41: consumer batch limit=1
+    steady_test.go:93: target=50/s duration=29.982s accepted=1500 p95=2.004ms p99=4.999ms pending each second=[0 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4] at end=4
+    steady_test.go:102: verified orders=1500 elapsed=30.089s drain=0.107s
+    steady_test.go:93: target=150/s duration=11.995s accepted=1800 p95=2.003ms p99=6.998ms pending each second=[0 62 111 168 213 256 314 373 426 472 527 584] at end=640
+    steady_test.go:102: verified orders=1800 elapsed=18.501s drain=6.506s
+--- PASS: TestSustained (48.75s)
+PASS
+ok  	flashbuy/internal/app	49.015s

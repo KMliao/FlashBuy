@@ -1,0 +1,21 @@
+=== RUN   TestPeak
+    peak_test.go:122: path=/control aid=38 n=2000 stock=2000 clients=100 http=17.4024s rps=115 pending_at_http=0
+    peak_test.go:166: verified=2000 soldout=0 p95=2078.737ms p99=3012.661ms ready_sample_max=0 checked=17.412s
+    peak_test.go:122: path=/control aid=39 n=2000 stock=2000 clients=100 http=16.4984s rps=121 pending_at_http=0
+    peak_test.go:166: verified=2000 soldout=0 p95=1830.097ms p99=2630.022ms ready_sample_max=0 checked=16.507s
+    peak_test.go:122: path=/control aid=40 n=2000 stock=2000 clients=100 http=16.8203s rps=119 pending_at_http=0
+    peak_test.go:166: verified=2000 soldout=0 p95=1766.063ms p99=2600.104ms ready_sample_max=0 checked=16.832s
+    peak_test.go:122: path=/api/buy aid=41 n=2000 stock=2000 clients=100 http=0.1323s rps=15113 pending_at_http=2000
+    peak_test.go:166: verified=2000 soldout=0 p95=8.999ms p99=9.999ms ready_sample_max=1786 checked=23.217s
+    peak_test.go:122: path=/api/buy aid=42 n=2000 stock=2000 clients=100 http=0.1080s rps=18519 pending_at_http=2000
+    peak_test.go:166: verified=2000 soldout=0 p95=8.001ms p99=11.001ms ready_sample_max=1783 checked=23.698s
+    peak_test.go:122: path=/api/buy aid=43 n=2000 stock=2000 clients=100 http=0.1350s rps=14815 pending_at_http=1999
+    peak_test.go:166: verified=2000 soldout=0 p95=9.005ms p99=11.000ms ready_sample_max=1770 checked=23.221s
+    peak_test.go:122: path=/api/buy aid=44 n=50000 stock=500 clients=100 http=2.7701s rps=18050 pending_at_http=398
+    peak_test.go:166: verified=500 soldout=49500 p95=8.001ms p99=9.998ms ready_sample_max=366 checked=7.298s
+    peak_test.go:122: path=/api/buy aid=45 n=50000 stock=500 clients=300 http=2.2545s rps=22178 pending_at_http=443
+    peak_test.go:166: verified=500 soldout=49500 p95=16.998ms p99=29.002ms ready_sample_max=359 checked=7.287s
+    peak_test.go:122: path=/api/buy aid=46 n=50000 stock=500 clients=500 http=2.2536s rps=22187 pending_at_http=453
+    peak_test.go:166: verified=500 soldout=49500 p95=28.000ms p99=38.997ms ready_sample_max=370 checked=7.283s
+--- PASS: TestPeak (143.18s)
+PASS
